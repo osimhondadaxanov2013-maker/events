@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Events — To'liq Qo'llanma</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <span class="nav-brand">⚡ JS Events</span>
+      <a href="#" class="nav-link active" data-page="mouse">🖱 Mouse</a>
+      <a href="#" class="nav-link" data-page="keyboard">⌨️ Keyboard</a>
+      <a href="#" class="nav-link" data-page="input">📝 Input</a>
+      <a href="#" class="nav-link" data-page="form">📋 Form</a>
+      <a href="#" class="nav-link" data-page="window">🪟 Window</a>
+      <a href="#" class="nav-link" data-page="drag">🤏 Drag&Drop</a>
+      <a href="#" class="nav-link" data-page="clipboard">📋 Clipboard</a>
+      <a href="#" class="nav-link" data-page="media">🎬 Media</a>
+      <a href="#" class="nav-link" data-page="animation">✨ Animation</a>
+      <a href="#" class="nav-link" data-page="transition">🔄 Transition</a>
+    </nav>
+
+    <!-- MOUSE -->
+    <div class="page active" id="page-mouse">
+      <h1 class="page-title">🖱️ Mouse Events</h1>
+      <p class="page-sub">// sichqoncha hodisalari — 12 ta event</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">01</span>
+            <h2>click</h2>
+          </div>
+          <p class="desc">
+            Sichqoncha tugmasi bosib <strong>qo'yib yuborilganida</strong> ishga
+            tushadi.
+          </p>
+          <div class="demo" id="m-click">👆 Bosing</div>
+          <div class="log" id="log-m-click">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">02</span>
+            <h2>dblclick</h2>
+          </div>
+          <p class="desc">
+            <strong>Ikki marta</strong> tez-tez bosish amalga oshirilganida.
+          </p>
+          <div class="demo" id="m-dblclick">⚡ 2× bosing</div>
+          <div class="log" id="log-m-dblclick">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">03</span>
+            <h2>mousedown</h2>
+          </div>
+          <p class="desc">
+            Tugma <strong>bosilgan zahoti</strong> — qo'yib yuborishdan oldin.
+          </p>
+          <div class="demo" id="m-mousedown">⬇️ Ushlab turing</div>
+          <div class="log" id="log-m-mousedown">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">04</span>
+            <h2>mouseup</h2>
+          </div>
+          <p class="desc">
+            Bosilgan tugma <strong>qo'yib yuborilganida</strong> ishga tushadi.
+          </p>
+          <div class="demo" id="m-mouseup">⬆️ Bosib qo'yib yuboring</div>
+          <div class="log" id="log-m-mouseup">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">05</span>
+            <h2>mousemove</h2>
+          </div>
+          <p class="desc">
+            Kursor element ichida <strong>harakatlanganida</strong> har safar
+            ishga tushadi.
+          </p>
+          <div class="demo" id="m-mousemove">🎯 Kursorni harakatlantiring</div>
+          <div class="log" id="log-m-mousemove">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">06</span>
+            <h2>mouseenter</h2>
+          </div>
+          <p class="desc">
+            Kursor elementga <strong>kirganida</strong> — farzandlarda
+            <strong>ishlamaydi</strong>.
+          </p>
+          <div class="demo" id="m-mouseenter">➡️ Kiring</div>
+          <div class="log" id="log-m-mouseenter">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">07</span>
+            <h2>mouseleave</h2>
+          </div>
+          <p class="desc">
+            Kursor elementdan <strong>chiqib ketganida</strong> — farzandlarda
+            <strong>ishlamaydi</strong>.
+          </p>
+          <div class="demo" id="m-mouseleave">⬅️ Chiqing</div>
+          <div class="log" id="log-m-mouseleave">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">08</span>
+            <h2>mouseover</h2>
+          </div>
+          <p class="desc">
+            Elementga yoki <strong>farzand</strong> elementlarga kirganda —
+            bubbling <strong>bor</strong>.
+          </p>
+          <div class="demo" id="m-mouseover" style="cursor: default">
+            <span
+              style="
+                padding: 4px 10px;
+                background: #2a2a20;
+                border-radius: 6px;
+                margin: 0 4px;
+                cursor: pointer;
+              "
+              >A</span
+            ><span
+              style="
+                padding: 4px 10px;
+                background: #2a2a20;
+                border-radius: 6px;
+                margin: 0 4px;
+                cursor: pointer;
+              "
+              >B</span
+            ><span
+              style="
+                padding: 4px 10px;
+                background: #2a2a20;
+                border-radius: 6px;
+                margin: 0 4px;
+                cursor: pointer;
+              "
+              >C</span
+            >
+          </div>
+          <div class="log" id="log-m-mouseover">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">09</span>
+            <h2>mouseout</h2>
+          </div>
+          <p class="desc">
+            Elementdan yoki <strong>farzand</strong> elementlardan chiqqanda —
+            bubbling <strong>bor</strong>.
+          </p>
+          <div class="demo" id="m-mouseout" style="cursor: default">
+            <span
+              style="
+                padding: 4px 10px;
+                background: #3a1525;
+                border-radius: 6px;
+                margin: 0 4px;
+                cursor: pointer;
+              "
+              >X</span
+            ><span
+              style="
+                padding: 4px 10px;
+                background: #3a1525;
+                border-radius: 6px;
+                margin: 0 4px;
+                cursor: pointer;
+              "
+              >Y</span
+            ><span
+              style="
+                padding: 4px 10px;
+                background: #3a1525;
+                border-radius: 6px;
+                margin: 0 4px;
+                cursor: pointer;
+              "
+              >Z</span
+            >
+          </div>
+          <div class="log" id="log-m-mouseout">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">10</span>
+            <h2>contextmenu</h2>
+          </div>
+          <p class="desc">
+            Sichqonchaning <strong>o'ng tugmasi</strong> bosilganida ishga
+            tushadi.
+          </p>
+          <div class="demo" id="m-contextmenu">🖱️ O'ng tugma bosing</div>
+          <div class="log" id="log-m-contextmenu">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">11</span>
+            <h2>wheel</h2>
+          </div>
+          <p class="desc">
+            Sichqoncha <strong>g'ildiragi</strong> aylantirilganida. deltaY
+            yo'nalishni ko'rsatadi.
+          </p>
+          <div
+            class="demo"
+            id="m-wheel"
+            style="flex-direction: column; gap: 0.5rem"
+          >
+            <span>🎡 G'ildirakni aylantiring</span>
+            <div
+              style="
+                width: 100%;
+                height: 6px;
+                background: var(--border);
+                border-radius: 3px;
+              "
+            >
+              <div
+                id="wheel-bar"
+                style="
+                  height: 100%;
+                  width: 50%;
+                  background: var(--accent2);
+                  border-radius: 3px;
+                  transition: width 0.1s;
+                "
+              ></div>
+            </div>
+          </div>
+          <div class="log" id="log-m-wheel">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">12</span>
+            <h2>drag events</h2>
+          </div>
+          <p class="desc">
+            <strong>dragstart, drag, dragend, dragover, dragleave, drop</strong>
+            hodisalari.
+          </p>
+          <div style="display: flex; gap: 0.75rem; align-items: center">
+            <div class="draggable-item" id="m-draggable" draggable="true">
+              📦 Tortib
+            </div>
+            <div class="drop-zone" id="m-dropzone">📥 Shu yerga</div>
+          </div>
+          <div class="log" id="log-m-drag">kutilmoqda…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEYBOARD -->
+    <div class="page" id="page-keyboard">
+      <h1 class="page-title">⌨️ Keyboard Events</h1>
+      <p class="page-sub">// klaviatura hodisalari — 3 ta asosiy event</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge cyan">01</span>
+            <h2>keydown</h2>
+          </div>
+          <p class="desc">
+            Klaviatura tugmasi <strong>bosilgan zahoti</strong> ishga tushadi.
+            Ushlab tursa takrorlanadi.
+          </p>
+          <input
+            type="text"
+            id="kb-keydown"
+            placeholder="Shu yerga yozing…"
+            autocomplete="off"
+          />
+          <div class="log" id="log-kb-keydown">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge cyan">02</span>
+            <h2>keyup</h2>
+          </div>
+          <p class="desc">
+            Klaviatura tugmasi <strong>qo'yib yuborilganida</strong> ishga
+            tushadi.
+          </p>
+          <input
+            type="text"
+            id="kb-keyup"
+            placeholder="Shu yerga yozing…"
+            autocomplete="off"
+          />
+          <div class="log" id="log-kb-keyup">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge cyan">03</span>
+            <h2>keypress</h2>
+          </div>
+          <p class="desc">
+            <strong>Deprecated</strong> — lekin hali ishlaydi. Faqat belgi
+            chiqaradigan tugmalar uchun.
+          </p>
+          <input
+            type="text"
+            id="kb-keypress"
+            placeholder="Shu yerga yozing…"
+            autocomplete="off"
+          />
+          <div class="log" id="log-kb-keypress">kutilmoqda…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INPUT -->
+    <div class="page" id="page-input">
+      <h1 class="page-title">📝 Input Events</h1>
+      <p class="page-sub">// maydon hodisalari</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge amber">01</span>
+            <h2>input</h2>
+          </div>
+          <p class="desc">
+            Maydon qiymati <strong>har o'zgarganda</strong> ishga tushadi
+            (real-time).
+          </p>
+          <input type="text" id="inp-input" placeholder="Yozing…" />
+          <div class="log" id="log-inp-input">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge amber">02</span>
+            <h2>change</h2>
+          </div>
+          <p class="desc">
+            Qiymat o'zgarib <strong>fokus ketganida</strong> yoki
+            select/checkbox o'zgarganida.
+          </p>
+          <select id="inp-change">
+            <option value="">— tanlang —</option>
+            <option value="js">JavaScript</option>
+            <option value="py">Python</option>
+            <option value="rs">Rust</option>
+            <option value="go">Go</option>
+          </select>
+          <div class="log" id="log-inp-change">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge amber">03</span>
+            <h2>focus</h2>
+          </div>
+          <p class="desc">
+            Element <strong>fokus olganida</strong> ishga tushadi — bubbling
+            <strong>yo'q</strong>.
+          </p>
+          <input
+            type="text"
+            id="inp-focus"
+            placeholder="Bosing — fokusni oling"
+          />
+          <div class="log" id="log-inp-focus">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge amber">04</span>
+            <h2>blur</h2>
+          </div>
+          <p class="desc">
+            Element <strong>fokusini yo'qotganida</strong> ishga tushadi —
+            bubbling <strong>yo'q</strong>.
+          </p>
+          <input
+            type="text"
+            id="inp-blur"
+            placeholder="Bosing, keyin boshqa yerga bosing"
+          />
+          <div class="log" id="log-inp-blur">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge amber">07</span>
+            <h2>select</h2>
+          </div>
+          <p class="desc">
+            Matn maydonida matn <strong>belgilanganida</strong> ishga tushadi.
+          </p>
+          <input
+            type="text"
+            id="inp-select"
+            value="Bu matni belgilap ko'ring!"
+          />
+          <div class="log" id="log-inp-select">kutilmoqda…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="page" id="page-form">
+      <h1 class="page-title">📋 Form Events</h1>
+      <p class="page-sub">// forma hodisalari</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge green">01</span>
+            <h2>submit</h2>
+          </div>
+          <p class="desc">
+            Forma <strong>yuborilganida</strong> ishga tushadi. preventDefault()
+            sahifani yangilamaydi.
+          </p>
+          <form
+            id="frm-submit"
+            style="display: flex; flex-direction: column; gap: 0.5rem"
+          >
+            <input
+              type="text"
+              name="ism"
+              placeholder="Ismingiz"
+              required
+            /><button class="btn" type="submit">Yuborish</button>
+          </form>
+          <div class="log" id="log-frm-submit">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge green">02</span>
+            <h2>reset</h2>
+          </div>
+          <p class="desc">
+            Forma <strong>qayta o'rnatilganida</strong> (reset tugmasi) ishga
+            tushadi.
+          </p>
+          <form
+            id="frm-reset"
+            style="display: flex; flex-direction: column; gap: 0.5rem"
+          >
+            <input type="text" placeholder="Biror narsa yozing…" /><button
+              class="btn green"
+              type="reset"
+            >
+              Reset
+            </button>
+          </form>
+          <div class="log" id="log-frm-reset">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge green">03</span>
+            <h2>change (checkbox)</h2>
+          </div>
+          <p class="desc">
+            Checkbox holati <strong>o'zgarganida</strong> ishga tushadi.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 0.45rem">
+            <label
+              style="
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.83rem;
+                cursor: pointer;
+              "
+              ><input type="checkbox" id="frm-cb1" style="width: auto" />
+              JavaScript</label
+            >
+            <label
+              style="
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.83rem;
+                cursor: pointer;
+              "
+              ><input type="checkbox" id="frm-cb2" style="width: auto" />
+              Python</label
+            >
+            <label
+              style="
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.83rem;
+                cursor: pointer;
+              "
+              ><input type="checkbox" id="frm-cb3" style="width: auto" />
+              Rust</label
+            >
+          </div>
+          <div class="log" id="log-frm-check">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge green">04</span>
+            <h2>change (radio)</h2>
+          </div>
+          <p class="desc">
+            Radio tugmasi <strong>tanlanganda</strong> ishga tushadi.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 0.45rem">
+            <label
+              style="
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.83rem;
+                cursor: pointer;
+              "
+              ><input type="radio" name="til" value="uz" style="width: auto" />
+              O'zbek</label
+            >
+            <label
+              style="
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.83rem;
+                cursor: pointer;
+              "
+              ><input type="radio" name="til" value="ru" style="width: auto" />
+              Rus</label
+            >
+            <label
+              style="
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.83rem;
+                cursor: pointer;
+              "
+              ><input type="radio" name="til" value="en" style="width: auto" />
+              Ingliz</label
+            >
+          </div>
+          <div class="log" id="log-frm-radio">kutilmoqda…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WINDOW -->
+    <div class="page" id="page-window">
+      <h1 class="page-title">🪟 Window Events</h1>
+      <p class="page-sub">// oyna hodisalari</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge pink">01</span>
+            <h2>load</h2>
+          </div>
+          <p class="desc">
+            Sahifa va barcha resurslar <strong>yuklanganda</strong> ishga
+            tushadi.
+          </p>
+          <div class="demo" style="cursor: default">
+            ✅ Sahifa yuklanganda qayd qilingan
+          </div>
+          <div class="log" id="log-win-load">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge pink">03</span>
+            <h2>resize</h2>
+          </div>
+          <p class="desc">
+            Brauzer oynasi <strong>o'lchamlari o'zgarganida</strong> ishga
+            tushadi.
+          </p>
+          <div class="demo" style="cursor: default">
+            🔧 Oynani kichraytiring/kattalantiring
+          </div>
+          <div class="log" id="log-win-resize">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge pink">04</span>
+            <h2>scroll</h2>
+          </div>
+          <p class="desc">
+            Sahifa <strong>aylantirilganida</strong> ishga tushadi.
+          </p>
+          <div class="demo" style="cursor: default">
+            📜 Sahifani pastga aylantiring
+          </div>
+          <div class="log" id="log-win-scroll">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge pink">05</span>
+            <h2>beforeunload</h2>
+          </div>
+          <p class="desc">
+            Foydalanuvchi sahifani
+            <strong>tark etmoqchi bo'lganda</strong> ishga tushadi.
+          </p>
+          <div class="demo" style="cursor: default">
+            ⚠️ Sahifani yopishga urining
+          </div>
+          <div class="log" id="log-win-unload">
+            Sahifani yopish / yangilashga urining
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge pink">06</span>
+            <h2>online / offline</h2>
+          </div>
+          <p class="desc">
+            Internet ulanishi <strong>o'zgarganida</strong> ishga tushadi.
+          </p>
+          <div class="demo" style="cursor: default" id="win-online-box">
+            🌐 tekshirilmoqda…
+          </div>
+          <div class="log" id="log-win-online">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge pink">07</span>
+            <h2>focus / blur (window)</h2>
+          </div>
+          <p class="desc">
+            Brauzer oynasi <strong>faol/nofaol</strong> bo'lganida ishga
+            tushadi.
+          </p>
+          <div class="demo" style="cursor: default">
+            🔍 Boshqa oynaga o'ting va qaytib keling
+          </div>
+          <div class="log" id="log-win-focus">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge pink">08</span>
+            <h2>error</h2>
+          </div>
+          <p class="desc">
+            Sahifada ushlangan <strong>xato</strong> yuzaga kelganda ishga
+            tushadi.
+          </p>
+          <button class="btn" id="win-error-btn">💥 Xato chiqarish</button>
+          <div class="log" id="log-win-error">kutilmoqda…</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- DRAG & DROP -->
+    <div class="page" id="page-drag">
+      <h1 class="page-title">🤏 Drag &amp; Drop Events</h1>
+      <p class="page-sub">// sudrab olib borish hodisalari — 7 ta event</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge cyan">01</span>
+            <h2>dragstart</h2>
+          </div>
+          <p class="desc">
+            Tortish <strong>boshlanganida</strong> — draggable elementda ishga
+            tushadi.
+          </p>
+          <div
+            class="draggable-item"
+            id="dd-item1"
+            draggable="true"
+            style="display: inline-block"
+          >
+            📦 Element 1
+          </div>
+          <div class="log" id="log-dd-start">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge cyan">02</span>
+            <h2>drag</h2>
+          </div>
+          <p class="desc">
+            Element <strong>tortilayotgan vaqt</strong> doimiy ravishda ishga
+            tushadi.
+          </p>
+          <div
+            class="draggable-item"
+            id="dd-item2"
+            draggable="true"
+            style="display: inline-block"
+          >
+            🎯 Meni toring
+          </div>
+          <div class="log" id="log-dd-drag">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge cyan">03</span>
+            <h2>dragend</h2>
+          </div>
+          <p class="desc">
+            Tortish <strong>tugaganida</strong> — qo'yib yuborilganda ishga
+            tushadi.
+          </p>
+          <div
+            class="draggable-item"
+            id="dd-item3"
+            draggable="true"
+            style="display: inline-block"
+          >
+            🏁 Qo'yib yuboring
+          </div>
+          <div class="log" id="log-dd-end">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge cyan">04</span>
+            <h2>dragenter</h2>
+          </div>
+          <p class="desc">
+            Tortilgan element <strong>maqsadga kirganida</strong> ishga tushadi.
+          </p>
+          <div class="drop-zone" id="dd-enter-zone" style="min-height: 80px">
+            📥 Zonaga kiring
+          </div>
+          <div class="log" id="log-dd-enter">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge cyan">05</span>
+            <h2>dragover</h2>
+          </div>
+          <p class="desc">
+            Element maqsad <strong>ustida turganida</strong> doimiy.
+            preventDefault() kerak.
+          </p>
+          <div class="drop-zone" id="dd-over-zone" style="min-height: 80px">
+            🔄 Ustida turing
+          </div>
+          <div class="log" id="log-dd-over">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge cyan">06</span>
+            <h2>dragleave</h2>
+          </div>
+          <p class="desc">
+            Tortilgan element maqsaddan <strong>chiqib ketganida</strong> ishga
+            tushadi.
+          </p>
+          <div class="drop-zone" id="dd-leave-zone" style="min-height: 80px">
+            🚪 Chiqib keting
+          </div>
+          <div class="log" id="log-dd-leave">kutilmoqda…</div>
+        </div>
+        <div class="card" style="grid-column: 1/-1">
+          <div class="card-header">
+            <span class="badge cyan">07</span>
+            <h2>drop — To'liq misol</h2>
+          </div>
+          <p class="desc">
+            Mevalarni o'ng tomonga <strong>sudrab tashlang</strong>.
+          </p>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap">
+            <div
+              style="display: flex; flex-direction: column; gap: 0.5rem"
+              id="dd-source"
+            >
+              <div class="draggable-item" draggable="true" data-val="🍎 Olma">
+                🍎 Olma
+              </div>
+              <div
+                class="draggable-item"
+                draggable="true"
+                data-val="🍊 Apelsin"
+              >
+                🍊 Apelsin
+              </div>
+              <div class="draggable-item" draggable="true" data-val="🍇 Uzum">
+                🍇 Uzum
+              </div>
+            </div>
+            <div
+              class="drop-zone"
+              id="dd-full-drop"
+              style="min-height: 120px; flex: 1"
+            >
+              📥 Bu yerga tashlang
+            </div>
+          </div>
+          <div class="log" id="log-dd-full">kutilmoqda…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLIPBOARD -->
+    <div class="page" id="page-clipboard">
+      <h1 class="page-title">📋 Clipboard Events</h1>
+      <p class="page-sub">// bufer almashinuvi hodisalari</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge amber">01</span>
+            <h2>copy</h2>
+          </div>
+          <p class="desc">
+            Foydalanuvchi matnni <strong>nusxalaganda</strong> (Ctrl+C) ishga
+            tushadi.
+          </p>
+          <input type="text" id="cb-copy" value="Bu matni nusxalang (Ctrl+C)" />
+          <div class="log" id="log-cb-copy">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge amber">02</span>
+            <h2>cut</h2>
+          </div>
+          <p class="desc">
+            Foydalanuvchi matnni <strong>kesib olganida</strong> (Ctrl+X) ishga
+            tushadi.
+          </p>
+          <input
+            type="text"
+            id="cb-cut"
+            value="Bu matni kesib oling (Ctrl+X)"
+          />
+          <div class="log" id="log-cb-cut">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge amber">03</span>
+            <h2>paste</h2>
+          </div>
+          <p class="desc">
+            Foydalanuvchi <strong>joylashtirganda</strong> (Ctrl+V) ishga
+            tushadi.
+          </p>
+          <input
+            type="text"
+            id="cb-paste"
+            placeholder="Shu yerga joylang (Ctrl+V)"
+          />
+          <div class="log" id="log-cb-paste">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge amber">04</span>
+            <h2>copy — tarkibni o'zgartirish</h2>
+          </div>
+          <p class="desc">
+            copy hodisasida <strong>bufer tarkibini</strong> o'zgartirish
+            mumkin. Nusxalasangiz KATTA HARF bo'lib chiqadi!
+          </p>
+          <div
+            class="demo"
+            id="cb-custom-box"
+            style="cursor: text; user-select: text; font-family: var(--mono)"
+          >
+            Oddiy matn. Nusxalasangiz KATTA HARF bo'ladi!
+          </div>
+          <div class="log" id="log-cb-custom">kutilmoqda…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEDIA -->
+    <div class="page" id="page-media">
+      <h1 class="page-title">🎬 Media Events</h1>
+      <p class="page-sub">// audio/video hodisalari</p>
+      <div class="grid">
+        <div class="card" style="grid-column: 1/-1">
+          <p class="desc" style="margin-bottom: 0.75rem">
+            Quyidagi video orqali media hodisalarini sinab ko'ring:
+          </p>
+          <video
+            id="media-video"
+            controls
+            style="max-height: 200px; background: #000"
+          >
+            <source
+              src="https://www.w3schools.com/html/mov_bbb.mp4"
+              type="video/mp4"
+            />
+            Video qo'llab-quvvatlanmaydi
+          </video>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge pink">01</span>
+            <h2>play</h2>
+          </div>
+          <p class="desc">
+            Media <strong>ijro etishga</strong> urinishda ishga tushadi.
+          </p>
+          <div class="log" id="log-med-play">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge pink">02</span>
+            <h2>pause</h2>
+          </div>
+          <p class="desc">
+            Media <strong>to'xtatilganida</strong> ishga tushadi.
+          </p>
+          <div class="log" id="log-med-pause">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge pink">03</span>
+            <h2>ended</h2>
+          </div>
+          <p class="desc">
+            Media <strong>oxiriga yetganida</strong> ishga tushadi.
+          </p>
+          <div class="log" id="log-med-ended">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge pink">04</span>
+            <h2>timeupdate</h2>
+          </div>
+          <p class="desc">
+            Ijro vaqti <strong>o'zgarganida</strong> (~250ms da bir) ishga
+            tushadi.
+          </p>
+          <div class="log" id="log-med-time">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge pink">05</span>
+            <h2>volumechange</h2>
+          </div>
+          <p class="desc">
+            <strong>Ovoz</strong> yoki mute holati o'zgarganida ishga tushadi.
+          </p>
+          <div class="log" id="log-med-vol">kutilmoqda…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANIMATION -->
+    <div class="page" id="page-animation">
+      <h1 class="page-title">✨ Animation Events</h1>
+      <p class="page-sub">// CSS animatsiya hodisalari — 4 ta event</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">01</span>
+            <h2>animationstart</h2>
+          </div>
+          <p class="desc">
+            CSS animatsiyasi <strong>boshlanganida</strong> ishga tushadi.
+          </p>
+          <div class="demo" style="flex-direction: column; gap: 0.75rem">
+            <div class="anim-box" id="anim-box1"></div>
+            <button class="btn" id="btn-anim1">▶ Boshlash</button>
+          </div>
+          <div class="log" id="log-anim-start">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">02</span>
+            <h2>animationend</h2>
+          </div>
+          <p class="desc">
+            CSS animatsiyasi <strong>tugaganida</strong> ishga tushadi.
+          </p>
+          <div class="demo" style="flex-direction: column; gap: 0.75rem">
+            <div class="anim-box" id="anim-box2"></div>
+            <button class="btn" id="btn-anim2">▶ Boshlash</button>
+          </div>
+          <div class="log" id="log-anim-end">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">03</span>
+            <h2>animationiteration</h2>
+          </div>
+          <p class="desc">
+            Animatsiya <strong>har bir takrorlashda</strong> ishga tushadi.
+          </p>
+          <div class="demo" style="flex-direction: column; gap: 0.75rem">
+            <div class="anim-box" id="anim-box3"></div>
+            <div style="display: flex; gap: 0.5rem">
+              <button class="btn" id="btn-anim3-start">▶ Boshlash</button
+              ><button class="btn amber" id="btn-anim3-stop">⏹ To'xtat</button>
+            </div>
+          </div>
+          <div class="log" id="log-anim-iter">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">04</span>
+            <h2>animationcancel</h2>
+          </div>
+          <p class="desc">
+            Animatsiya <strong>bekor qilinganida</strong> (display:none) ishga
+            tushadi.
+          </p>
+          <div class="demo" style="flex-direction: column; gap: 0.75rem">
+            <div class="anim-box" id="anim-box4"></div>
+            <div style="display: flex; gap: 0.5rem">
+              <button class="btn" id="btn-anim4-start">▶ Boshlash</button
+              ><button
+                class="btn"
+                style="background: var(--red)"
+                id="btn-anim4-cancel"
+              >
+                ✕ Bekor
+              </button>
+            </div>
+          </div>
+          <div class="log" id="log-anim-cancel">kutilmoqda…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRANSITION -->
+    <div class="page" id="page-transition">
+      <h1 class="page-title">🔄 Transition Events</h1>
+      <p class="page-sub">// CSS o'tish hodisalari — 4 ta event</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge cyan">01</span>
+            <h2>transitionstart</h2>
+          </div>
+          <p class="desc">
+            CSS transition <strong>boshlanganida</strong> ishga tushadi.
+          </p>
+          <div class="demo" style="flex-direction: column; gap: 0.75rem">
+            <div class="trans-box" id="trans-box1"></div>
+            <button class="btn cyan" id="btn-trans1">⚡ Trigger</button>
+          </div>
+          <div class="log" id="log-trans-start">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge cyan">02</span>
+            <h2>transitionend</h2>
+          </div>
+          <p class="desc">
+            CSS transition <strong>tugaganida</strong> ishga tushadi.
+          </p>
+          <div class="demo" style="flex-direction: column; gap: 0.75rem">
+            <div class="trans-box" id="trans-box2"></div>
+            <button class="btn cyan" id="btn-trans2">⚡ Trigger</button>
+          </div>
+          <div class="log" id="log-trans-end">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge cyan">03</span>
+            <h2>transitionrun</h2>
+          </div>
+          <p class="desc">
+            Transition <strong>queue'ga qo'shilganida</strong> — delay dan oldin
+            ham ishlaydi.
+          </p>
+          <div class="demo" style="flex-direction: column; gap: 0.75rem">
+            <div
+              class="trans-box"
+              id="trans-box3"
+              style="transition-delay: 0.3s"
+            ></div>
+            <button class="btn cyan" id="btn-trans3">
+              ⚡ Trigger (0.3s delay)
+            </button>
+          </div>
+          <div class="log" id="log-trans-run">kutilmoqda…</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="badge cyan">04</span>
+            <h2>transitioncancel</h2>
+          </div>
+          <p class="desc">
+            Transition <strong>bekor qilinganida</strong> — o'rtada class olib
+            tashlansа.
+          </p>
+          <div class="demo" style="flex-direction: column; gap: 0.75rem">
+            <div
+              class="trans-box"
+              id="trans-box4"
+              style="transition-duration: 2s"
+            ></div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
+              <button class="btn cyan" id="btn-trans4-start">▶ Boshlash</button
+              ><button
+                class="btn"
+                style="background: var(--red)"
+                id="btn-trans4-cancel"
+              >
+                ✕ Bekor
+              </button>
+            </div>
+          </div>
+          <div class="log" id="log-trans-cancel">kutilmoqda…</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
